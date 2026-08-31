@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chill Empire</title>
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div class="phone">
+
+  <!-- ============ EMPIRE ============ -->
+  <section class="screen is-active" id="screen-empire" data-screen="empire">
+    <img src="assets/img/22-background.webp" id="empire-bg" style="position:absolute;top:0;left:0;width:100%;height:360px;object-fit:cover;transition:filter 1.2s" alt="">
+    <div style="position:absolute;top:0;left:0;width:100%;height:380px;background:linear-gradient(180deg,rgba(10,18,32,.15) 20%,rgba(10,18,32,.72) 65%,#0A1220 96%)"></div>
+
+    <div class="copper-spine"></div>
+    <div class="spine-joint" style="top:250px"></div>
+    <div class="spine-joint" style="top:496px"></div>
+
+    <div class="control-panel control-panel--empire">
+      <i class="rivet" style="top:4px;left:4px"></i>
+      <i class="rivet" style="top:4px;right:4px"></i>
+      <i class="rivet" style="bottom:4px;left:4px"></i>
+      <i class="rivet" style="bottom:4px;right:4px"></i>
+      <div class="led-readout">
+        <div class="led-readout__label">COMPANY FUNDS</div>
+        <div class="led-readout__value" id="hud-funds">$1.24M</div>
+        <div class="led-readout__sub" id="hud-ips">+$0/s</div>
+      </div>
+      <div class="coin-readout"><img src="assets/img/23-coin.webp" alt=""><span id="hud-coins">48</span></div>
+      <button class="rank-badge" id="hud-rank"><img src="assets/img/24-badge-bronze.webp" alt="Bronze rank badge"></button>
+    </div>
+    <button class="mute-btn" id="btn-mute" title="Sound">&#128266;</button>
+
+    <div class="banners" id="banners"></div>
+
+    <div class="thermostat-wrap">
+      <button class="thermostat" id="btn-tap">
+        <i class="rivet"></i>
+        <img src="assets/img/20-thermostat.webp" alt="Thermostat tap button">
+      </button>
+      <div class="tap-caption">
+        <span class="tap-caption__label">TAP TO COOL</span>
+        <span class="tap-caption__value" id="hud-tap-value">+$2.4K/TAP</span>
+      </div>
+      <div class="frenzy-tube" title="Cold Snap pressure"><div id="frenzy-fill"></div></div>
+    </div>
+
+    <div class="hq-order" id="hq-order" style="display:none">
+      <span class="hq-order__tag">📋 HQ ORDER</span>
+      <span class="hq-order__text" id="hq-text"></span>
+      <span class="hq-order__reward" id="hq-reward"></span>
+    </div>
+
+    <div class="missions-bar">
+      <span class="missions-bar__label" id="missions-label">DAILY MISSIONS</span>
+      <button class="buy-mode" id="btn-buymode">BUY &times;1</button>
+    </div>
+    <div class="missions-row" id="missions-row">
+      <!-- mission punch-cards injected/rendered here -->
+    </div>
+
+    <div class="asset-list" id="asset-list">
+      <!-- unit cards injected/rendered here -->
+    </div>
+
+    <div class="ticker">
+      <div class="ticker__track"><span>&middot;&middot;&middot; HEATWAVE INBOUND &mdash; AC DEMAND +50% &middot;&middot;&middot; TECH OF THE MONTH: M. FROST &middot;&middot;&middot; NEW CONTRACT: RIVERSIDE MALL &middot;&middot;&middot;</span><span>&middot;&middot;&middot; HEATWAVE INBOUND &mdash; AC DEMAND +50% &middot;&middot;&middot; TECH OF THE MONTH: M. FROST &middot;&middot;&middot; NEW CONTRACT: RIVERSIDE MALL &middot;&middot;&middot;</span></div>
+      <div class="ticker__scanlines"></div>
+    </div>
+
+    <div class="gold-snowflake" id="gold-snowflake">&#10052;&#65039;</div>
+
+    <nav class="tab-bar" data-tabbar></nav>
+    <div class="home-indicator"></div>
+  </section>
+
+  <!-- ============ UPGRADES ============ -->
+  <section class="screen" id="screen-upgrades" data-screen="upgrades">
+    <div class="pegboard-bg"></div>
+    <div class="panel-header">
+      <i class="rivet" style="top:4px;left:4px"></i>
+      <i class="rivet" style="top:4px;right:4px"></i>
+      <div>
+        <div class="panel-header__title">PARTS CABINET</div>
+        <div class="panel-header__sub">Installed upgrades boost the whole company</div>
+      </div>
+      <div class="panel-header__funds">
+        <div class="led-readout__label">FUNDS</div>
+        <div class="led-readout__value" id="hud-funds-2" style="font-size:15px">$0</div>
+      </div>
+    </div>
+    <div class="upgrades-grid" id="upgrades-grid">
+      <!-- part cards injected/rendered here -->
+    </div>
+    <nav class="tab-bar" data-tabbar></nav>
+    <div class="home-indicator"></div>
+  </section>
+
+  <!-- ============ SHOP (LUXURY) ============ -->
+  <section class="screen" id="screen-shop" data-screen="shop">
+    <div class="showroom-header">
+      <div class="showroom-header__label">NET WORTH</div>
+      <div class="showroom-header__value" id="hud-networth">$4,862,110</div>
+    </div>
+    <div class="showroom-title">THE SHOWROOM</div>
+    <div class="showroom-collection" id="showroom-collection"></div>
+    <div class="showroom-grid" id="showroom-grid">
+      <!-- luxury item cards injected/rendered here -->
+    </div>
+    <nav class="tab-bar" data-tabbar></nav>
+    <div class="home-indicator"></div>
+  </section>
+
+  <!-- ============ MORE ============ -->
+  <section class="screen" id="screen-more" data-screen="more">
+    <div class="more-title">MAINTENANCE ROOM</div>
+    <div class="more-list">
+      <div class="prestige-card">
+        <div class="prestige-card__hazard"></div>
+        <div class="prestige-card__body">
+          <button class="lift-cover-wrap" id="btn-prestige">
+            <div class="lift-cover"><div class="lift-cover__label">LIFT COVER</div></div>
+            <div class="lift-cover-base"></div>
+          </button>
+          <div>
+            <div class="prestige-card__title">SELL THE COMPANY</div>
+            <div class="prestige-card__desc">Reset all progress. Start over with a permanent income multiplier.</div>
+            <div class="prestige-card__reward"><img src="assets/img/23-coin.webp" alt=""><span id="hud-frostcoins">+112 FROST COINS</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prestige-card" id="city-card" style="display:none">
+        <div class="prestige-card__hazard" style="background:repeating-linear-gradient(-45deg,var(--c-premium) 0 10px,#1a1206 10px 20px)"></div>
+        <div class="prestige-card__body">
+          <button class="lift-cover-wrap" id="btn-relocate">
+            <div class="lift-cover" style="background:linear-gradient(180deg,#e2a949,#7a5518)"><div class="lift-cover__label">RELOCATE</div></div>
+            <div class="lift-cover-base"></div>
+          </button>
+          <div>
+            <div class="prestige-card__title" style="color:var(--c-premium)">CITY EXPANSION</div>
+            <div class="prestige-card__desc" id="city-desc"></div>
+            <div class="prestige-card__reward"><span id="city-status" style="font:800 11px var(--font-mono);color:var(--c-premium)"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="daily-card" id="piggy-card" style="display:none">
+        <div class="daily-card__header">
+          <div class="daily-card__title">🐷 PIGGY BANK</div>
+          <div class="daily-card__streak" id="piggy-amount">$0</div>
+        </div>
+        <div class="vault-note" id="piggy-note">5% of everything you earn drops in here &mdash; even across company sales. Crack it open to collect the lot.</div>
+        <div style="display:flex;gap:8px">
+          <button class="daily-card__claim" id="btn-piggy-gems"></button>
+          <button class="daily-card__claim" id="btn-piggy-ads"></button>
+        </div>
+      </div>
+
+      <div class="daily-card" id="vault-card">
+        <div class="daily-card__header">
+          <div class="daily-card__title">💎 GEM VAULT</div>
+          <div class="daily-card__streak" id="vault-gems">💎 0</div>
+        </div>
+        <div class="vault-note">Time Warps pay out hours of income instantly. Earn gems from achievements, day-7 check-ins and the premium pack.</div>
+        <div class="vault-row" id="warp-row"></div>
+        <button class="daily-card__claim" id="btn-free-warp">📺 FREE 1H TIME WARP</button>
+        <div class="vault-note" style="margin:12px 0 6px">THERMOSTAT SKINS &mdash; TAP TO BUY &amp; EQUIP</div>
+        <div class="vault-skins" id="skins-row"></div>
+        <div class="vault-note" style="margin:12px 0 6px">PERMANENT PERKS &mdash; NEVER RESET, NOT EVEN WHEN YOU SELL</div>
+        <div class="vault-perks" id="perks-row"></div>
+      </div>
+
+      <div class="daily-card">
+        <div class="daily-card__header">
+          <div class="daily-card__title">DAILY CHECK-IN</div>
+          <div class="daily-card__streak" id="daily-streak-label">DAY 1</div>
+        </div>
+        <div class="daily-card__days" id="daily-days"></div>
+        <button class="daily-card__claim" id="btn-daily-claim">CLAIM</button>
+      </div>
+
+      <div class="corkboard">
+        <div class="corkboard__title">ACHIEVEMENT PINS <span id="ach-count" class="corkboard__count"></span></div>
+        <div class="pins-grid" id="pins-grid">
+          <!-- achievement pins injected/rendered here -->
+        </div>
+      </div>
+
+      <div class="prestige-card">
+        <div class="prestige-card__hazard" style="background:repeating-linear-gradient(-45deg,var(--c-active) 0 10px,#0a1a1e 10px 20px)"></div>
+        <div class="prestige-card__body">
+          <button class="lift-cover-wrap" id="btn-ad">
+            <div class="lift-cover" style="background:linear-gradient(180deg,#2a97a5,#124a56)"><div class="lift-cover__label">WATCH AD</div></div>
+            <div class="lift-cover-base"></div>
+          </button>
+          <div>
+            <div class="prestige-card__title" style="color:var(--c-active-2)">BOOSTER BREAK</div>
+            <div class="prestige-card__desc">Watch a short ad and every dollar doubles for 2 minutes.</div>
+            <div class="prestige-card__reward"><span id="ad-status" style="font:800 11px var(--font-mono);color:var(--c-active-2)">2&times; INCOME &middot; 2 MIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prestige-card" id="premium-card">
+        <div class="prestige-card__hazard" style="background:repeating-linear-gradient(-45deg,var(--c-premium) 0 10px,#1a1206 10px 20px)"></div>
+        <div class="prestige-card__body">
+          <button class="lift-cover-wrap" id="btn-remove-ads">
+            <div class="lift-cover" style="background:linear-gradient(180deg,#e2a949,#7a5518)"><div class="lift-cover__label" id="btn-remove-ads-label">BUY</div></div>
+            <div class="lift-cover-base"></div>
+          </button>
+          <div>
+            <div class="prestige-card__title" style="color:var(--c-premium)">REMOVE ADS</div>
+            <div class="prestige-card__desc">One-time purchase. No more forced breaks between screens &mdash; your ad bonuses stay.</div>
+            <div class="prestige-card__reward"><span id="iap-status" style="font:800 11px var(--font-mono);color:var(--c-premium)">&#128142; +300 GEMS INCLUDED</span></div>
+          </div>
+        </div>
+        <div id="btn-restore" style="text-align:center;padding:8px 0 4px;font:700 10px var(--font-mono);letter-spacing:1px;color:rgba(234,246,255,.4);text-decoration:underline;cursor:pointer">RESTORE PURCHASES</div>
+      </div>
+
+      <div class="logbook">
+        <div class="logbook__title">MAINTENANCE LOG &mdash; STATS</div>
+        <div class="logbook__row"><span>FROST GEMS</span><span id="stat-gems">&#128142; 0</span></div>
+        <div class="logbook__row"><span>TOTAL EARNED</span><span id="stat-total-earned">$0</span></div>
+        <div class="logbook__row"><span>THIS RUN</span><span id="stat-run">$0</span></div>
+        <div class="logbook__row"><span>SERVICE CALLS TAPPED</span><span id="stat-taps">0</span></div>
+        <div class="logbook__row"><span>COMPANIES SOLD</span><span id="stat-prestiges">0</span></div>
+        <div class="logbook__row"><span>TAXES PAID</span><span id="stat-tax">$0</span></div>
+        <div class="logbook__row"><span>TIME PLAYED</span><span id="stat-time">0m</span></div>
+      </div>
+
+      <div class="save-card">
+        <div class="save-card__slot">
+          <div class="save-card__slot-base"></div>
+          <div class="save-card__card"><i style="width:70%"></i><i style="width:45%"></i><i style="width:58%"></i></div>
+        </div>
+        <div style="flex:1">
+          <div class="save-card__title">PUNCH-CARD SAVE</div>
+          <div class="save-card__meta" id="save-meta">LAST WRITE &middot; 2 MIN AGO</div>
+          <div class="save-card__actions">
+            <div class="keycap" id="btn-save">SAVE</div>
+            <div class="keycap" id="btn-load">LOAD</div>
+            <div class="keycap keycap--danger" id="btn-reset">RESET</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="tab-bar" data-tabbar></nav>
+    <div class="home-indicator"></div>
+  </section>
+
+  <div class="modal-overlay" id="modal"><div class="modal-card" id="modal-box"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- ============ RANK-UP CELEBRATION (2f) ============ -->
+  <div class="rankup" id="rankup">
+    <div class="rankup__confetti" id="rankup-confetti"></div>
+    <div class="rankup__badge-wrap">
+      <div class="rankup__ring rankup__ring--1"></div>
+      <div class="rankup__ring rankup__ring--2"></div>
+      <img class="rankup__badge" id="rankup-badge" src="assets/img/24-badge-gold.webp" alt="Rank badge">
+    </div>
+    <div class="rankup__label">&#9733; PROMOTION &#9733;</div>
+    <div class="rankup__old" id="rankup-old">CITYWIDE BRAND</div>
+    <div class="rankup__new" id="rankup-new">REGIONAL<br>GIANT</div>
+    <button class="rankup__claim" id="rankup-claim">CLAIM PROMOTION</button>
+  </div>
+
+</div>
+<script src="https://www.youtube.com/game_api/v1"></script>
+<script src="js/platform.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
